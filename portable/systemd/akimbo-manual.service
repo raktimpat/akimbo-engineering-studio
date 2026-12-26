@@ -1,0 +1,11 @@
+[Unit]
+Description=Akimbo Engineering Studio manual delivery
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/akimbo-studio
+EnvironmentFile=%h/.config/akimbo/runner.env
+ExecStart=/usr/bin/python3 -m akimbo run --trigger manual
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+TimeoutStartSec=15min
