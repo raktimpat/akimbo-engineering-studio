@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {"id": "service-manual", "text": "Requests time out after 30 seconds. Each job is retried twice."},
+    {"id": "ops-guide", "text": "All retry attempts are recorded in the event log."}
+  ],
+  "claims": [
+    {"id": "timeout", "text": "The service uses a 30-second timeout.", "citations": [
+      {"source_id": "service-manual", "quote": "Requests time out after 30 seconds."}
+    ]},
+    {"id": "retry", "text": "Retry attempts are recorded.", "citations": [
+      {"source_id": "service-manual", "quote": "Each job is retried twice."},
+      {"source_id": "ops-guide", "quote": "All retry attempts are recorded in the event log."}
+    ]}
+  ]
+}

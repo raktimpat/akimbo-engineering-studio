@@ -1,0 +1,38 @@
+name: RAG evidence gate checks
+
+on:
+  pull_request:
+    paths:
+      - 'projects/rag-evidence-gate/**'
+      - '.github/workflows/rag-evidence-gate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: projects/rag-evidence-gate
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify Python
+        run: |
+          python3 --version
+          python3 -c "import sys; assert sys.version_info >= (3, 10)"
+      - name: Unit and CLI tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Example smoke tests
+        shell: bash
+        run: |
+          python3 gate.py examples/pass.json
+          if python3 gate.py examples/fail.json; then
+            echo "Expected evidence failure"
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
