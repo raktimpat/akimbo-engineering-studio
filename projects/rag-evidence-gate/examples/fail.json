@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {"id": "service-manual", "text": "Requests time out after 30 seconds."}
+  ],
+  "claims": [
+    {"id": "fabrication", "text": "The service timeout is 60 seconds.", "citations": [
+      {"source_id": "service-manual", "quote": "Requests time out after 60 seconds."}
+    ]},
+    {"id": "no-evidence", "text": "The service retries indefinitely.", "citations": []}
+  ]
+}
