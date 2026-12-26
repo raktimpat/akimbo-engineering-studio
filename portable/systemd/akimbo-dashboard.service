@@ -1,0 +1,10 @@
+[Unit]
+Description=Akimbo Engineering Studio private dashboard
+[Service]
+WorkingDirectory=%h/.local/share/akimbo-studio
+EnvironmentFile=%h/.config/akimbo/dashboard.env
+ExecStart=/usr/bin/python3 -m akimbo serve
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
